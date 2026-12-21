@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Agostino Antonini's Option Pricing Lab: a local application built with AI tools to explore option valuation, numerical methods and risk sensitivities.">
+  <meta name="author" content="Agostino Antonini">
+  <title>Option Pricing Lab | Agostino Antonini</title>
+  <link rel="stylesheet" href="portfolio.css?v=20261221">
+</head>
+<body class="project-page">
+  <a class="skip-link" href="#main-content">Skip to project</a>
+  <div class="page">
+    <nav class="project-nav" aria-label="Project navigation">
+      <a class="back-link" href="index.html#portfolio">&larr; Back to portfolio</a>
+      <a class="site-name" href="index.html">Agostino Antonini</a>
+    </nav>
+
+    <main id="main-content" class="project-article">
+      <header class="project-header">
+        <p class="eyebrow">Personal project</p>
+        <h1>Option Pricing Lab</h1>
+        <p class="lead">I used AI tools to turn the option pricing theory I studied in class into a local application for exploring prices, assumptions and risk.</p>
+        <p class="project-meta">Derivatives &middot; AI tools &middot; Local application</p>
+      </header>
+
+      <section aria-labelledby="idea-heading">
+        <h2 id="idea-heading">From theory to an interface</h2>
+        <p>I wanted a practical way to test what happens when an option's inputs change. I built an intuitive interface that runs on my computer, bringing European, American and Asian options into one application. The contract controls make it easy to adjust the payoff, underlying price, strike, maturity and market assumptions.</p>
+        <p>AI tools helped me translate classroom concepts into a usable application. The learning came from connecting the formulas to their implementation: deciding what each model can describe, comparing its outputs and asking why numerical estimates differ.</p>
+      </section>
+
+      <section aria-labelledby="methods-heading">
+        <h2 id="methods-heading">Three approaches to valuation</h2>
+        <p>The lab brings together Black&ndash;Scholes, binomial trees and Monte Carlo simulation. The appropriate method depends on the contract: early exercise and a payoff based on an average price create different valuation problems.</p>
+        <div class="table-scroll">
+          <table>
+            <caption>How the pricing approaches relate to the theory</caption>
+            <thead><tr><th scope="col">Approach</th><th scope="col">Role</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Black&ndash;Scholes</th><td>An analytical benchmark for vanilla European options under the model's assumptions.</td></tr>
+              <tr><th scope="row">Binomial trees</th><td>A discrete price tree that can incorporate the early-exercise decision in American options.</td></tr>
+              <tr><th scope="row">Monte Carlo</th><td>Simulated price paths that are useful for path-dependent payoffs, including Asian options.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The European example below compares the three estimates, their differences and calculation times. It also displays a Monte Carlo confidence interval and a convergence section. That interval describes simulation sampling uncertainty; it does not capture all model risk or define a market trading range.</p>
+        <figure class="project-figure">
+          <a class="image-link" href="images/option-lab-pricing.png" target="_blank" rel="noopener" aria-label="Open full-size option pricing screenshot in a new tab">
+            <img src="images/option-lab-pricing.png" width="2876" height="1582" loading="lazy" decoding="async" alt="Option Lab pricing screen: contract inputs on the left and Black-Scholes, binomial tree and Monte Carlo estimates for a European call, with a simulation confidence interval and comparison table.">
+          </a>
+          <figcaption>Pricing view: comparing estimates for the same European contract. <a href="images/option-lab-pricing.png" target="_blank" rel="noopener">Open full-size screenshot</a>.</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="risk-heading">
+        <h2 id="risk-heading">Understanding the risk behind the price</h2>
+        <p>The risk view connects delta, gamma, vega, theta and rho to changes in the contract's value. Sensitivity curves show how the option price and delta respond to the underlying. Scenario inputs let me compare a full revaluation with a Greek-based approximation as the stock price, volatility and time change.</p>
+        <figure class="project-figure">
+          <a class="image-link" href="images/option-lab-risk.png" target="_blank" rel="noopener" aria-label="Open full-size option risk screenshot in a new tab">
+            <img src="images/option-lab-risk.png" width="2880" height="1698" loading="lazy" decoding="async" alt="Option Lab risk screen: delta, gamma, vega, theta and rho; option value and delta curves; and a scenario comparing full revaluation with a Greek approximation.">
+          </a>
+          <figcaption>Risk view: sensitivities and scenario analysis for a European option. <a href="images/option-lab-risk.png" target="_blank" rel="noopener">Open full-size screenshot</a>.</figcaption>
+        </figure>
+        <p>For me, this project shows how AI can complement a finance education: it makes it possible to build a practical experiment around the theory, inspect the results and return to the assumptions with better questions.</p>
+      </section>
+
+      <aside class="callout" aria-label="Application availability">
+        <!-- When the application files are ready, add the real download link here and update this note. -->
+        <p>This page currently shares screenshots and project notes. I will add the application download when the files are ready to share.</p>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <span>Agostino Antonini</span>
+      <a href="index.html#portfolio">Back to portfolio &rarr;</a>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,578 +1,132 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Agostino Antonini</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-  <style>
-    /* ─── Tokens ─────────────────────────────────────────── */
-    :root {
-      --ink:        #0f0f0f;
-      --ink-light:  #4a4a4a;
-      --ink-faint:  #9a9a9a;
-      --paper:      #fafaf8;
-      --rule:       #d8d4cc;
-      --accent:     #1a3a5c;   /* deep navy */
-      --accent-mid: #2e5f8a;
-      --serif:      'EB Garamond', Georgia, serif;
-      --sans:       'Inter', system-ui, sans-serif;
-      --max:        740px;
-      --side:       clamp(1.5rem, 5vw, 3rem);
-    }
-
-    /* ─── Reset ──────────────────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: 15px;
-      font-weight: 300;
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* ─── Layout ─────────────────────────────────────────── */
-    .container {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 var(--side);
-    }
-
-    /* ─── Header / Hero ──────────────────────────────────── */
-    header {
-      padding: 5rem 0 3.5rem;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .name {
-      font-family: var(--serif);
-      font-size: clamp(2.4rem, 6vw, 3.6rem);
-      font-weight: 400;
-      letter-spacing: -0.01em;
-      line-height: 1.1;
-      color: var(--ink);
-      margin-bottom: 0.2rem;
-    }
-
-    .title-line {
-      font-family: var(--sans);
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 2.2rem;
-    }
-
-    .bio {
-      font-family: var(--serif);
-      font-size: 1.15rem;
-      line-height: 1.8;
-      color: var(--ink-light);
-      font-style: italic;
-      max-width: 600px;
-      border-left: 2px solid var(--accent);
-      padding-left: 1.2rem;
-    }
-
-    /* ─── Nav ────────────────────────────────────────────── */
-    nav {
-      padding: 1.4rem 0;
-      border-bottom: 1px solid var(--rule);
-      position: sticky;
-      top: 0;
-      background: var(--paper);
-      z-index: 10;
-    }
-
-    nav ul {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-
-    nav a {
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      text-decoration: none;
-      color: var(--ink-faint);
-      transition: color 0.2s;
-    }
-
-    nav a:hover { color: var(--accent); }
-
-    /* ─── Sections ───────────────────────────────────────── */
-    section {
-      padding: 4rem 0;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    section:last-of-type { border-bottom: none; }
-
-    .section-label {
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 2rem;
-    }
-
-    /* ─── CV Section ─────────────────────────────────────── */
-    .cv-block {
-      margin-bottom: 2.2rem;
-    }
-
-    .cv-block:last-child { margin-bottom: 0; }
-
-    .cv-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .cv-org {
-      font-family: var(--serif);
-      font-size: 1.05rem;
-      font-weight: 500;
-      color: var(--ink);
-    }
-
-    .cv-date {
-      font-size: 0.75rem;
-      font-weight: 400;
-      color: var(--ink-faint);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .cv-role {
-      font-size: 0.82rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent-mid);
-      margin-top: 0.15rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .cv-sub {
-      font-size: 0.78rem;
-      color: var(--ink-faint);
-      font-style: italic;
-      margin-top: 0.1rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .cv-bullets {
-      list-style: none;
-      padding: 0;
-    }
-
-    .cv-bullets li {
-      font-size: 0.88rem;
-      color: var(--ink-light);
-      padding-left: 1rem;
-      position: relative;
-      margin-bottom: 0.25rem;
-    }
-
-    .cv-bullets li::before {
-      content: '—';
-      position: absolute;
-      left: 0;
-      color: var(--rule);
-    }
-
-    .cv-divider {
-      height: 1px;
-      background: var(--rule);
-      margin: 2rem 0;
-    }
-
-    .cv-group-title {
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--ink-faint);
-      margin-bottom: 1rem;
-      margin-top: 2rem;
-    }
-
-    .cv-group-title:first-child { margin-top: 0; }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.4rem 2rem;
-    }
-
-    .skill-item {
-      font-size: 0.88rem;
-      color: var(--ink-light);
-    }
-
-    .skill-item strong {
-      font-weight: 500;
-      color: var(--ink);
-    }
-
-    .cv-download {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-top: 2rem;
-      padding: 0.65rem 1.4rem;
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      text-decoration: none;
-      transition: background 0.2s, color 0.2s;
-    }
-
-    .cv-download:hover {
-      background: var(--accent);
-      color: var(--paper);
-    }
-
-    /* ─── Article Section ────────────────────────────────── */
-    .article-card {
-      border: 1px solid var(--rule);
-      padding: 2rem;
-    }
-
-    .article-tag {
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent-mid);
-      margin-bottom: 0.8rem;
-    }
-
-    .article-title {
-      font-family: var(--serif);
-      font-size: 1.55rem;
-      font-weight: 400;
-      line-height: 1.3;
-      color: var(--ink);
-      margin-bottom: 0.5rem;
-    }
-
-    .article-rec {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      background: var(--accent);
-      color: var(--paper);
-      padding: 0.2rem 0.6rem;
-      margin-bottom: 1rem;
-    }
-
-    .article-abstract {
-      font-size: 0.9rem;
-      color: var(--ink-light);
-      line-height: 1.75;
-      margin-bottom: 1.5rem;
-    }
-
-    .article-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      text-decoration: none;
-      border-bottom: 1px solid var(--accent);
-      padding-bottom: 0.1rem;
-      transition: opacity 0.2s;
-    }
-
-    .article-link:hover { opacity: 0.65; }
-
-    /* ─── Labs ───────────────────────────────────────────── */
-    .labs-grid {
-      display: grid;
-      gap: 1.5rem;
-    }
-
-    .lab-card {
-      border: 1px solid var(--rule);
-      padding: 1.5rem;
-      position: relative;
-    }
-
-    .lab-number {
-      font-family: var(--serif);
-      font-size: 2.5rem;
-      font-weight: 400;
-      color: var(--rule);
-      position: absolute;
-      top: 1rem;
-      right: 1.2rem;
-      line-height: 1;
-    }
-
-    .lab-tag {
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent-mid);
-      margin-bottom: 0.5rem;
-    }
-
-    .lab-title {
-      font-family: var(--serif);
-      font-size: 1.15rem;
-      font-weight: 400;
-      color: var(--ink);
-      margin-bottom: 0.5rem;
-    }
-
-    .lab-desc {
-      font-size: 0.88rem;
-      color: var(--ink-light);
-      line-height: 1.65;
-    }
-
-    /* ─── Footer ─────────────────────────────────────────── */
-    footer {
-      padding: 2.5rem 0;
-      text-align: center;
-    }
-
-    .footer-text {
-      font-size: 0.78rem;
-      color: var(--ink-faint);
-      letter-spacing: 0.06em;
-    }
-
-    /* ─── Responsive ─────────────────────────────────────── */
-    @media (max-width: 520px) {
-      .skills-grid { grid-template-columns: 1fr; }
-      .cv-row { flex-direction: column; gap: 0.1rem; }
-      nav ul { gap: 1rem; flex-wrap: wrap; }
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Agostino Antonini — MSc Finance at Bocconi University. Corporate banking and M&A experience, equity research, quantitative finance and FX risk projects.">
+  <title>Agostino Antonini | Finance &amp; Portfolio</title>
+  <link rel="stylesheet" href="portfolio.css?v=20261221">
 </head>
-<body>
-
-  <!-- ── Header ─────────────────────────────────────────── -->
-  <header>
-    <div class="container">
-      <h1 class="name">Agostino Antonini</h1>
-      <p class="title-line">MSc Finance · Bocconi University</p>
-      <p class="bio">
-        If the people closest to me were asked to describe me, they would say: someone who shows up to a tennis match having already studied his opponent's backhand, yet somehow makes it feel like he just took on the challenge on the spot. Genuinely curious, always reading financial news and geopolitics thinking about the why and what comes next. Competitive enough to care about winning, relaxed enough to make whoever he's with enjoy the game.
-      </p>
-    </div>
-  </header>
-
-  <!-- ── Nav ────────────────────────────────────────────── -->
-  <nav>
-    <div class="container">
-      <ul>
-        <li><a href="#cv">Background</a></li>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#labs">Labs</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <!-- ── CV ─────────────────────────────────────────────── -->
-  <section id="cv">
-    <div class="container">
-      <p class="section-label">Background</p>
-
-      <p class="cv-group-title">Education</p>
-
-      <div class="cv-block">
-        <div class="cv-row">
-          <span class="cv-org">Bocconi University</span>
-          <span class="cv-date">Sep 2025 – Jul 2027</span>
+<body class="home">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="page">
+    <main id="main-content" class="home-grid">
+      <header class="intro">
+        <h1>Agostino Antonini</h1>
+        <p class="eyebrow subtitle">MSc Finance &middot; Bocconi University</p>
+        <p class="bio">If the people closest to me were asked to describe me, they would say: someone who shows up to a tennis match having already studied his opponent's backhand, yet somehow makes it feel like he just took on the challenge on the spot. Genuinely curious, always reading financial news and geopolitics thinking about the why and what comes next. Competitive enough to care about winning, relaxed enough to make whoever he's with enjoy the game.</p>
+        <div class="contact-links" aria-label="Contact links">
+          <a href="mailto:ago.antonini@gmail.com">Email &nearr;</a>
+          <a href="https://www.linkedin.com/in/agostino-antonini-014601253/" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
         </div>
-        <p class="cv-role">MSc in Finance</p>
-        <p class="cv-sub">Milan, Italy</p>
-        <ul class="cv-bullets">
-          <li>Quantitative Finance, Econometrics, Investment Banking, Asset Pricing</li>
-        </ul>
-      </div>
+        <nav class="jump-links" aria-label="On this page">
+          <a href="#portfolio">Portfolio &darr;</a>
+          <a href="#cv">Curriculum Vitae &darr;</a>
+        </nav>
+      </header>
 
-      <div class="cv-block">
-        <div class="cv-row">
-          <span class="cv-org">Bocconi University</span>
-          <span class="cv-date">Sep 2022 – Jul 2025</span>
+      <section id="portfolio" class="portfolio" aria-labelledby="portfolio-title">
+        <div class="section-heading"><h2 id="portfolio-title">Portfolio</h2><span class="section-note">Selected work</span></div>
+        <div class="portfolio-list">
+          <!-- Existing projects keep their original repository paths. -->
+          <a id="research" class="project" href="files/NU_Holdings_Emerging_Markets_Equity.pdf" target="_blank" rel="noopener">
+            <p class="eyebrow">Equity Research &middot; June 2026</p>
+            <h3>NU Holdings Ltd</h3>
+            <p class="project-description">Independent investment analysis of the Latin American digital bank, covering Brazil's banking market, growth and valuation.</p>
+            <span class="project-action">Read the investment note &rarr;</span>
+          </a>
+          <a id="labs" class="project" href="lab1.html">
+            <p class="eyebrow">Python &middot; Econometrics &middot; Fixed Income</p>
+            <h3>PCA on the Euro Yield Curve</h3>
+            <p class="project-description">Principal component analysis of Euro swap rates: level, slope and curvature as the three main yield curve factors.</p>
+            <span class="project-action">Explore the lab &rarr;</span>
+          </a>
+          <a class="project" href="option-lab.html">
+            <p class="eyebrow">Derivatives &middot; AI tools</p>
+            <div class="project-with-image">
+              <h3>Option Pricing Lab</h3>
+              <img src="images/option-lab-pricing.png" width="2876" height="1582" alt="Preview of the local option pricing application's interface" decoding="async">
+            </div>
+            <p class="project-description">A local pricer built with AI tools, applying Black&ndash;Scholes, binomial trees and Monte Carlo to explore option values and risk.</p>
+            <span class="project-action">View the project &amp; screenshots &rarr;</span>
+          </a>
+          <a class="project" href="cta-project.html">
+            <p class="eyebrow">Corporate Treasury &middot; Excel &middot; FX</p>
+            <h3>FX Translation Risk &amp; CTA</h3>
+            <p class="project-description">An Excel scenario template for foreign subsidiaries' net assets, with analysis of CTA, disposal hedging and IFRS 18.</p>
+            <span class="project-action">Read the project report &rarr;</span>
+          </a>
         </div>
-        <p class="cv-role">BSc in Economics and Management</p>
-        <p class="cv-sub">Milan, Italy &nbsp;·&nbsp; Final Grade: 109/110</p>
-        <ul class="cv-bullets">
-          <li>Corporate Banking &amp; Advanced Corporate Finance</li>
-          <li>Financial Accounting &amp; Consolidated Statements</li>
-          <li>Statistical Analysis for Economics</li>
-        </ul>
-      </div>
+      </section>
 
-      <div class="cv-block">
-        <div class="cv-row">
-          <span class="cv-org">University of Michigan, Ross School of Business</span>
-          <span class="cv-date">Jan 2025 – May 2025</span>
+      <section id="cv" class="cv" aria-labelledby="cv-title">
+        <div class="section-heading">
+          <h2 id="cv-title">Curriculum Vitae</h2>
+          <!-- Replace this PDF at the same path for future CV updates. -->
+          <a class="text-link" href="files/CV_Agostino_Antonini.pdf?v=20261221" download="CV_Agostino_Antonini.pdf">Download PDF &darr;</a>
         </div>
-        <p class="cv-role">Exchange Program</p>
-        <p class="cv-sub">Ann Arbor, MI, USA</p>
-        <ul class="cv-bullets">
-          <li>Real Estate Investing, Management Consulting (Capstone Course)</li>
-        </ul>
-      </div>
-
-      <div class="cv-divider"></div>
-      <p class="cv-group-title">Work Experience</p>
-
-      <div class="cv-block">
-        <div class="cv-row">
-          <span class="cv-org">Arkios Italy S.p.A.</span>
-          <span class="cv-date">Jan 2026 – Jul 2026</span>
+        <div class="cv-group">
+          <h3 class="eyebrow group-title">Experience</h3>
+          <div class="timeline">
+            <div class="entry">
+              <div class="entry-heading"><h3>Deutsche Bank AG</h3><span class="date">Sep 2026 &ndash; Now</span></div>
+              <p class="role">Off-cycle Corporate Coverage Intern &middot; Milan</p>
+              <p class="entry-detail">Lending, trade finance, FX and commodities hedging; financial and credit analysis.</p>
+            </div>
+            <div class="entry">
+              <div class="entry-heading"><h3>Arkios Italy S.p.A.</h3><span class="date">Jan 2026 &ndash; Jul 2026</span></div>
+              <p class="role">Off-cycle M&amp;A Intern &middot; Milan</p>
+              <p class="entry-detail">Mid-market buy-side and sell-side transactions, modelling and valuation.</p>
+            </div>
+            <div class="entry">
+              <div class="entry-heading"><h3>Associazione Villa del Grumello</h3><span class="date">Apr 2022 &ndash; Aug 2025</span></div>
+              <p class="role">Part-time Event Steward &middot; Como</p>
+            </div>
+          </div>
         </div>
-        <p class="cv-role">M&amp;A Intern — Off-Cycle</p>
-        <p class="cv-sub">Milan, Italy</p>
-        <ul class="cv-bullets">
-          <li>Actively supporting multiple mid-market M&amp;A transactions on both buy-side and sell-side</li>
-          <li>Performing financial modelling and valuation analyses to support deal structuring and pricing</li>
-          <li>Contributing to client materials, due diligence processes and transaction execution</li>
-        </ul>
-      </div>
-
-      <div class="cv-block">
-        <div class="cv-row">
-          <span class="cv-org">Associazione Villa del Grumello</span>
-          <span class="cv-date">Apr 2022 – Aug 2025</span>
+        <div class="cv-group">
+          <h3 class="eyebrow group-title">Education</h3>
+          <div class="timeline">
+            <div class="entry">
+              <div class="entry-heading"><h3>Bocconi University</h3><span class="date">Sep 2025 &ndash; Now</span></div>
+              <p class="role">MSc in Finance</p>
+            </div>
+            <div class="entry">
+              <div class="entry-heading"><h3>Bocconi University</h3><span class="date">Sep 2022 &ndash; Jul 2025</span></div>
+              <p class="role">BSc in Economics and Management &middot; 109/110</p>
+            </div>
+            <div class="entry">
+              <div class="entry-heading"><h3>University of Michigan &ndash; Ross</h3><span class="date">Jan 2025 &ndash; May 2025</span></div>
+              <p class="role">Exchange Program &middot; Ann Arbor, USA</p>
+            </div>
+          </div>
         </div>
-        <p class="cv-role">Part-time Event Steward</p>
-        <p class="cv-sub">Como, Italy</p>
-        <ul class="cv-bullets">
-          <li>Coordinated logistics for private events with 100+ participants</li>
-          <li>Managed client communications and resolved last-minute issues under time pressure</li>
-        </ul>
-      </div>
+        <details class="cv-details">
+          <summary>Skills, languages &amp; activities</summary>
+          <div class="detail-body">
+            <h3>Technical skills</h3>
+            <p>Excel for Financial Applications (Bocconi certification); S&amp;P Capital IQ; Bloomberg Market Concepts and Bloomberg Terminal; Salesforce; Python for data analysis and econometrics; AI tools including Claude, AlphaSense and Deeptree.</p>
+            <h3>Languages</h3>
+            <p>Italian: native. English: fluent, IELTS Academic 8.0 (C1). Spanish: basic working knowledge. French: basic working knowledge, assessed through a university exam.</p>
+            <h3>Selected coursework</h3>
+            <p>Quantitative Finance, Econometrics, Investment Banking and Asset Pricing; Corporate Banking, Advanced Corporate Finance and Financial Accounting; Real Estate Investing and Management Consulting.</p>
+            <h3>Activities</h3>
+            <ul>
+              <li>BNP Paribas In-Company Training, coverage division &middot; Dec 2025.</li>
+              <li>Bocconi Mentoring Programme, 2025 edition &middot; Nov 2025.</li>
+              <li>Bocconi Sport and Management Association, member &middot; Sep 2022 &ndash; Sep 2024.</li>
+            </ul>
+            <h3>Outside work</h3>
+            <p>Former competitive rowing athlete and tennis player at regional level. Interests include real estate, FX, commodities, markets, Formula 1, motorcycling, tennis, golf and poker.</p>
+          </div>
+        </details>
+      </section>
 
-      <div class="cv-divider"></div>
-      <p class="cv-group-title">Extra-Curricular</p>
-
-      <div class="cv-block">
-        <div class="cv-row">
-          <span class="cv-org">BNP Paribas In-Company Training</span>
-          <span class="cv-date">Dec 2025</span>
-        </div>
-        <p class="cv-role">Coverage Division</p>
-        <p class="cv-sub">Milan, Italy</p>
-        <ul class="cv-bullets">
-          <li>Delivered a live group presentation on a corporate client business case (A2A)</li>
-        </ul>
-      </div>
-
-      <div class="cv-block">
-        <div class="cv-row">
-          <span class="cv-org">Bocconi Mentoring Programme</span>
-          <span class="cv-date">Nov 2025</span>
-        </div>
-        <ul class="cv-bullets">
-          <li>Participant in the 2025 Edition</li>
-        </ul>
-      </div>
-
-      <div class="cv-block">
-        <div class="cv-row">
-          <span class="cv-org">Bocconi Sport and Management Association</span>
-          <span class="cv-date">Sep 2022 – Sep 2024</span>
-        </div>
-        <ul class="cv-bullets">
-          <li>Member</li>
-        </ul>
-      </div>
-
-      <div class="cv-divider"></div>
-      <p class="cv-group-title">Skills &amp; Languages</p>
-
-      <div class="skills-grid">
-        <div class="skill-item"><strong>Italian</strong> — Native</div>
-        <div class="skill-item"><strong>English</strong> — C1, IELTS 8.0</div>
-        <div class="skill-item"><strong>Spanish</strong> — Intermediate</div>
-        <div class="skill-item"><strong>French</strong> — Basic working knowledge</div>
-        <div class="skill-item"><strong>Excel</strong> — Bocconi Certification</div>
-        <div class="skill-item"><strong>Bloomberg Market Concepts</strong> — Bloomberg Terminal</div>
-      </div>
-
-      <a href="files/CV_Agostino_Antonini.pdf?v=2" download class="cv-download">
-        ↓ &nbsp; Download Full CV
-      </a>
-
-    </div>
-  </section>
-
-  <!-- ── Research / Article ──────────────────────────────── -->
-  <section id="research">
-    <div class="container">
-      <p class="section-label">Research</p>
-
-      <div class="article-card">
-        <p class="article-tag">Emerging Markets Equity &nbsp;·&nbsp; June 2026</p>
-        <h2 class="article-title">NU Holdings Ltd — Investment View</h2>
-        <span class="article-rec">Buy</span>
-        <p class="article-abstract">
-          An independent equity analysis of NU Holdings (NYSE: NU), the largest digital bank in Latin America by customers. The note examines Brazil's macro backdrop, the structural shift in its banking sector driven by Pix and digital entrants, and NU's evolution from card issuer to full-stack financial platform. It argues that the recent drawdown from ~$18 to ~$12 reflects a sentiment reset rather than a fundamental one, and that the current valuation — approximately 21× 2025 earnings for a business compounding at 30%+ ROE — represents an attractive entry point for patient investors.
-        </p>
-        <a href="files/NU_Holdings_Emerging_Markets_Equity.pdf" target="_blank" class="article-link">
-          Read the full note &nbsp;→
-        </a>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ── Labs ───────────────────────────────────────────── -->
-  <section id="labs">
-    <div class="container">
-      <p class="section-label">Python Labs</p>
-
-      <div class="labs-grid">
-
-        <div class="lab-card">
-          <span class="lab-number">01</span>
-          <p class="lab-tag">Econometrics · Python · Fixed Income</p>
-          <h3 class="lab-title">PCA on the Euro Yield Curve</h3>
-          <p class="lab-desc">Applying Principal Component Analysis to daily Euro swap rate data (ICE Group, 2020–2023) across fifteen maturities. The analysis recovers the three classical fixed income factors — level, slope and curvature — and shows that together they explain over 98% of the variance in daily yield curve movements.</p>
-          <a href="lab1.html" class="cv-download" style="margin-top: 1.2rem; display: inline-flex;">View Lab →</a>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Footer ─────────────────────────────────────────── -->
-  <footer>
-    <div class="container">
-      <p class="footer-text">Agostino Antonini &nbsp;·&nbsp; Available upon request</p>
-    </div>
-  </footer>
-
+    </main>
+    <footer class="site-footer">
+      <span>Agostino Antonini</span>
+      <a href="https://github.com/AgostinoAntonini" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+    </footer>
+  </div>
 </body>
 </html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Agostino Antonini's Excel project on foreign subsidiaries' net assets, FX scenarios, cumulative translation adjustments and IFRS 18 disposal presentation.">
+  <title>FX Translation Risk &amp; CTA Scenarios | Agostino Antonini</title>
+  <link rel="stylesheet" href="portfolio.css?v=20261221">
+</head>
+<body class="project-page">
+  <a class="skip-link" href="#main-content">Skip to project report</a>
+  <div class="page">
+    <nav class="project-nav" aria-label="Project navigation">
+      <a class="back-link" href="index.html#portfolio">&larr; Back to portfolio</a>
+      <a class="site-name" href="index.html">Agostino Antonini</a>
+    </nav>
+
+    <main id="main-content" class="project-article">
+      <header class="project-header">
+        <p class="eyebrow">Applied corporate finance</p>
+        <h1>FX Translation Risk &amp; CTA Scenarios</h1>
+        <p class="lead">Connecting an Excel scenario model with the treasury decisions behind foreign investments and planned disposals.</p>
+        <p class="project-meta">Excel &middot; Corporate treasury &middot; FX risk</p>
+      </header>
+
+      <section aria-labelledby="project-purpose">
+        <h2 id="project-purpose">The question behind the project</h2>
+        <p>How could exchange-rate movements affect the value of foreign subsidiaries&rsquo; net assets in a group&rsquo;s reporting currency? I created an Excel template to explore that question and assess potential future cumulative translation adjustments (CTA). The project also examined why a planned disposal can change a corporate client&rsquo;s priorities when discussing FX hedging.</p>
+      </section>
+
+      <section aria-labelledby="cta-explained">
+        <h2 id="cta-explained">What is a CTA loss?</h2>
+        <p>CTA describes accumulated currency-translation differences, often called the foreign currency translation reserve under IFRS. In the usual non-hyperinflationary case, IAS 21 translates a foreign operation&rsquo;s assets and liabilities at the closing rate, while income and expenses use transaction-date rates or an appropriate approximation. Resulting differences enter other comprehensive income (OCI) and accumulate in equity. An adverse translation movement is therefore generally an equity effect, without an immediate cash outflow. <a href="#source-1" aria-label="Source 1: IAS 21">[1]</a></p>
+      </section>
+
+      <section aria-labelledby="excel-approach">
+        <h2 id="excel-approach">How I structured the Excel analysis</h2>
+        <p>I organised the template into two sheets: a management summary and the supporting calculations. The analysis focused on net assets attributable to the group, taking account of minority interests, and considered currency appreciation and depreciation alongside prospective changes in subsidiaries&rsquo; net assets.</p>
+        <ol>
+          <li><strong>Define the exposure.</strong> Identify each subsidiary&rsquo;s functional currency and the group&rsquo;s share of its net assets.</li>
+          <li><strong>Apply scenarios.</strong> Translate the exposure using alternative exchange rates and the relevant net-asset assumptions.</li>
+          <li><strong>Compare the effects.</strong> Bring the resulting sensitivities together in the group&rsquo;s reporting currency for the management summary.</li>
+        </ol>
+        <p>The purpose was to make the relationship between assumptions and potential equity movements visible. Scenario results are conditional estimates; they do not predict which exchange rate will occur.</p>
+
+        <h3>A conceptual sensitivity</h3>
+        <p>For a fixed net-asset exposure, the FX effect can be illustrated as:</p>
+        <div class="formula" role="math" aria-label="Change in translated net assets equals N multiplied by scenario exchange rate minus base exchange rate">
+          &Delta; translated net assets = N &times; (q<sub>s</sub> &minus; q<sub>0</sub>)
+        </div>
+        <p class="formula-note"><strong>N</strong> is the group-attributable net-asset exposure in the subsidiary&rsquo;s functional currency. <strong>q<sub>s</sub></strong> and <strong>q<sub>0</sub></strong> are the scenario and base rates, both quoted as units of reporting currency per one unit of functional currency.</p>
+        <p class="formula-note">This is a conceptual sensitivity, not a reconstruction of the confidential workbook or a complete IFRS translation-reserve calculation. A full reserve projection also reflects the opening reserve, changes in net assets and the applicable accounting treatment.</p>
+      </section>
+
+      <section aria-labelledby="disposal-hedging">
+        <h2 id="disposal-hedging">Why a disposal can change hedging priorities</h2>
+        <p>On a qualifying disposal of a foreign operation, such as a subsidiary sale involving loss of control, the relevant accumulated translation reserve is recycled from equity into profit or loss when the disposal result is recognised. A partial sale retaining control does not trigger the same recycling. <a href="#source-1" aria-label="Source 1: IAS 21 disposal requirements">[1]</a></p>
+        <p>From a treasury perspective, a planned sale can therefore make FX risk more immediate: foreign-currency proceeds create a transaction exposure, and the disposal brings an accounting earnings effect. This helps explain why a client may prioritise a divestment over reducing ongoing translation volatility in equity.</p>
+        <p>The objectives remain distinct. Hedging sale proceeds addresses their currency value; a net-investment hedge addresses future movements in the foreign investment. A new hedge cannot erase a CTA already accumulated. The appropriate response depends on the exposure, timing, costs and accounting treatment.</p>
+      </section>
+
+      <section aria-labelledby="ifrs18">
+        <h2 id="ifrs18">The relevance of IFRS 18 from 2027</h2>
+        <p>IFRS 18 applies to annual reporting periods beginning on or after <strong>1 January 2027</strong>, with earlier application permitted. <a href="#source-2" aria-label="Source 2: IFRS 18 effective date">[2]</a> It changes presentation and disclosure, including a defined operating-profit subtotal, without changing the overall profit figure. Continuing translation adjustments do not automatically move from OCI into P&amp;L. <a href="#source-3" aria-label="Source 3: IFRS 18 project summary">[3]</a></p>
+        <p>For a subsidiary disposal, the classification of the result, including required CTA recycling, depends on the underlying activities and whether the operation qualifies as discontinued:</p>
+        <div class="table-scroll">
+          <table>
+            <caption>Presentation of a subsidiary disposal under IFRS 18 <a href="#source-4" aria-label="Source 4: IFRS 18 paragraphs B63 to B64 and 68">[4]</a></caption>
+            <thead>
+              <tr><th scope="col">Circumstances</th><th scope="col">Presentation</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>The subsidiary includes assets whose income or expenses were classified as operating immediately before disposal.</td><td><strong>Operating</strong> &mdash; affects operating profit.</td></tr>
+              <tr><td>All assets, except income-tax assets, generated income or expenses classified as investing.</td><td><strong>Investing</strong> &mdash; below operating profit.</td></tr>
+              <tr><td>The disposal meets IFRS 5&rsquo;s discontinued-operation criteria.</td><td><strong>Discontinued operations</strong> &mdash; presented separately.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>My takeaway is that the location of a disposal-related FX effect can matter alongside its size. Where recycled CTA affects operating profit, the visibility of that exposure may strengthen the case for discussing currency risk earlier in the divestment process.</p>
+      </section>
+
+      <aside class="callout" aria-labelledby="confidentiality">
+        <h2 id="confidentiality">Confidentiality</h2>
+        <p>The original workbook and screenshots are not published because the work involved confidential information relating to Deutsche Bank clients. This report describes the general approach without identifying clients or disclosing their figures.</p>
+      </aside>
+
+      <section class="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">Accounting references</h2>
+        <p>The XRB sources reproduce the New Zealand equivalents of the relevant IFRS requirements, with corresponding paragraph numbers.</p>
+        <ol>
+          <li id="source-1"><a href="https://standards.xrb.govt.nz/standards-navigator/nz-ias-21/" target="_blank" rel="noopener">IAS 21 &mdash; The Effects of Changes in Foreign Exchange Rates</a>, paragraphs 39&ndash;41 and 48&ndash;49. External Reporting Board.</li>
+          <li id="source-2"><a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-18-presentation-and-disclosure-in-financial-statements/" target="_blank" rel="noopener">IFRS 18 &mdash; Presentation and Disclosure in Financial Statements</a>, standard overview and effective date. IFRS Foundation.</li>
+          <li id="source-3"><a href="https://www.ifrs.org/content/dam/ifrs/project/primary-financial-statements/ifrs-standard/projectsummary-ifrs18-april2024.pdf" target="_blank" rel="noopener">IFRS 18 Project Summary</a>, April 2024, pages 2 and 4. IFRS Foundation.</li>
+          <li id="source-4"><a href="https://standards.xrb.govt.nz/standards-navigator/nz-ifrs-18/" target="_blank" rel="noopener">IFRS 18 &mdash; Disposal classification</a>, paragraphs B63&ndash;B64 and 68. External Reporting Board.</li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="site-footer"><span>Agostino Antonini</span><a href="index.html#portfolio">Back to portfolio &rarr;</a></footer>
+  </div>
+</body>
+</html>
